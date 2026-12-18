@@ -1,8 +1,10 @@
 extends Node2D
 
-@export var speed: float = 1000.0
-@export var motion: float = 100.0
-@export var attack: float = 1000.0
+@export var switch_on_texture: Texture2D
+@onready var switch_off_texture: Texture2D = $Switch.texture
 
-func _ready() -> void:
-	pass
+
+func turn_on() -> void:
+	$Switch.texture = switch_on_texture
+func turn_off() -> void:
+	$Switch.texture = switch_off_texture

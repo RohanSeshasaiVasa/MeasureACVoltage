@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://bvefe35axi53q"]
+
+[ext_resource type="Texture2D" uid="uid://wx04ru04kb45" path="res://assets/multimeter.png" id="1_mtl00"]
+[ext_resource type="Script" uid="uid://eytcjcje6d2c" path="res://scripts/multimeter.gd" id="1_qo1pg"]
+[ext_resource type="Texture2D" uid="uid://0ndaxpxp3psn" path="res://assets/knob.png" id="2_bok1w"]
+[ext_resource type="Texture2D" uid="uid://r6sbhktkid2w" path="res://assets/servo.png" id="3_n6qyd"]
+
+[node name="Multimeter" type="Node2D" unique_id=1703326429]
+script = ExtResource("1_qo1pg")
+
+[node name="Body" type="Sprite2D" parent="." unique_id=523337017]
+texture = ExtResource("1_mtl00")
+
+[node name="Shaft" type="ColorRect" parent="." unique_id=1179477916]
+offset_top = -18.0
+offset_right = 180.0
+offset_bottom = -2.0
+color = Color(0.36910734, 0.36910734, 0.3691073, 1)
+
+[node name="Knob" type="Sprite2D" parent="." unique_id=1341422159]
+position = Vector2(0, -10)
+texture = ExtResource("2_bok1w")
+
+[node name="KnobServo" type="Sprite2D" parent="." unique_id=1059846593]
+position = Vector2(200, -10)
+rotation = 1.5707964
+texture = ExtResource("3_n6qyd")
+
+[node name="Display" type="Label" parent="." unique_id=1520299162]
+offset_left = -100.0
+offset_top = -226.0
+offset_right = 100.0
+offset_bottom = -136.0
+theme_override_colors/font_color = Color(0.15789041, 0.36053842, 0.05197707, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 40
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Timer" type="Timer" parent="." unique_id=1698601225]
+wait_time = 0.4
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

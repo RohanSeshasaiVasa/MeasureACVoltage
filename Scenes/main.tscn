@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://bqnhjd8cxbf5x"]
+
+[ext_resource type="Script" uid="uid://byqnugbok24df" path="res://scripts/main.gd" id="1_21xkr"]
+[ext_resource type="PackedScene" uid="uid://cedjqhus0s6pr" path="res://Scenes/socket.tscn" id="1_jjgbg"]
+[ext_resource type="Script" uid="uid://dw05thl7is15d" path="res://scripts/linear_servo.gd" id="2_jjvhh"]
+[ext_resource type="Texture2D" uid="uid://1hakv0gfi5tj" path="res://assets/leads.png" id="3_kry3j"]
+[ext_resource type="Texture2D" uid="uid://r6sbhktkid2w" path="res://assets/servo.png" id="4_21xkr"]
+[ext_resource type="FontFile" uid="uid://bw87j1rejdu7c" path="res://assets/PixelifySans-Medium.ttf" id="5_kry3j"]
+[ext_resource type="Texture2D" uid="uid://nsfjd62j88uo" path="res://assets/rod.png" id="7_6bp64"]
+[ext_resource type="PackedScene" uid="uid://bvefe35axi53q" path="res://Scenes/multimeter.tscn" id="8_344ge"]
+
+[node name="Main" type="Node2D" unique_id=380267218]
+script = ExtResource("1_21xkr")
+
+[node name="Wall" type="ColorRect" parent="." unique_id=1363950119]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.55600446, 0.374079, 0.31353745, 1)
+
+[node name="Socket" parent="." unique_id=487537437 instance=ExtResource("1_jjgbg")]
+position = Vector2(260, 250)
+
+[node name="LeadServo" type="Node2D" parent="." unique_id=2091076307]
+position = Vector2(162, 638)
+script = ExtResource("2_jjvhh")
+
+[node name="Slider" type="Sprite2D" parent="LeadServo" unique_id=669989980]
+texture = ExtResource("3_kry3j")
+
+[node name="Body" type="Sprite2D" parent="LeadServo" unique_id=639454661]
+position = Vector2(-70, -30)
+texture = ExtResource("4_21xkr")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1036415662]
+
+[node name="Title" type="Label" parent="UI" unique_id=1725212417]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 28.0
+offset_right = 28.0
+offset_bottom = 45.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.5019608, 0.5019608, 0.5019608, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("5_kry3j")
+theme_override_font_sizes/font_size = 36
+text = "Measure AC Voltage"
+horizontal_alignment = 1
+
+[node name="Buttons" type="VBoxContainer" parent="UI" unique_id=1422389719]
+offset_left = 900.0
+offset_top = 150.0
+offset_right = 1120.0
+offset_bottom = 190.0
+theme_override_constants/separation = 14
+
+[node name="Step1" type="Button" parent="UI/Buttons" unique_id=1393347694]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_kry3j")
+theme_override_font_sizes/font_size = 20
+text = "Step 1"
+
+[node name="Step2" type="Button" parent="UI/Buttons" unique_id=1298919167]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_kry3j")
+theme_override_font_sizes/font_size = 20
+disabled = true
+text = "Step 2"
+
+[node name="Step3" type="Button" parent="UI/Buttons" unique_id=1584673691]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_kry3j")
+theme_override_font_sizes/font_size = 20
+disabled = true
+text = "Step 3"
+
+[node name="Reset" type="Button" parent="UI/Buttons" unique_id=522253201]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_kry3j")
+theme_override_font_sizes/font_size = 20
+text = "RESET"
+
+[node name="Info" type="Label" parent="UI" unique_id=1803376367]
+offset_left = 900.0
+offset_top = 450.0
+offset_right = 1120.0
+offset_bottom = 600.0
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("5_kry3j")
+theme_override_font_sizes/font_size = 30
+text = "Press step 1 to start."
+autowrap_mode = 2
+
+[node name="RodServo" type="Node2D" parent="." unique_id=651670031]
+position = Vector2(360, -40)
+script = ExtResource("2_jjvhh")
+travel = Vector2(0, 105)
+
+[node name="Slider" type="Sprite2D" parent="RodServo" unique_id=811521066]
+texture = ExtResource("7_6bp64")
+
+[node name="Body" type="Sprite2D" parent="RodServo" unique_id=843469871]
+position = Vector2(0, 80)
+texture = ExtResource("4_21xkr")
+
+[node name="Multimeter" parent="." unique_id=1703326429 instance=ExtResource("8_344ge")]
+position = Vector2(620, 390)
+
+[connection signal="pressed" from="UI/Buttons/Step1" to="." method="_on_step_1_pressed"]
+[connection signal="pressed" from="UI/Buttons/Step2" to="." method="_on_step_2_pressed"]
+[connection signal="pressed" from="UI/Buttons/Step3" to="." method="_on_step_3_pressed"]
+[connection signal="pressed" from="UI/Buttons/Reset" to="." method="_on_reset_pressed"]

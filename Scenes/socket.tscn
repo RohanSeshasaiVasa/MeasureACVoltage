@@ -2,15 +2,16 @@
 
 [ext_resource type="Script" uid="uid://1kjjhgkwqc0j" path="res://scripts/socket.gd" id="1_f8wil"]
 [ext_resource type="Texture2D" uid="uid://ct18firn8ryki" path="res://assets/socket.png" id="2_hw7dm"]
+[ext_resource type="Texture2D" uid="uid://b88h74s2dpubj" path="res://assets/switch_on.png" id="2_mkar7"]
 [ext_resource type="Texture2D" uid="uid://dbssfqg8a1j13" path="res://assets/switch_off.png" id="3_mkar7"]
 
 [node name="Socket" type="Node2D" unique_id=487537437]
 script = ExtResource("1_f8wil")
+switch_on_texture = ExtResource("2_mkar7")
 
 [node name="Plate" type="Sprite2D" parent="." unique_id=1469649216]
-position = Vector2(182, 109)
 texture = ExtResource("2_hw7dm")
 
 [node name="Switch" type="Sprite2D" parent="." unique_id=1902860637]
-position = Vector2(284, 102)
+position = Vector2(100, 0)
 texture = ExtResource("3_mkar7")
