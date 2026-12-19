@@ -14,7 +14,7 @@ func _on_step_1_pressed() -> void:
 	reset_button.disabled = false
 
 func _on_step_2_pressed() -> void:
-	$UI/Buttons/step2.disabled = true
+	$UI/Buttons/Step2.disabled = true
 	reset_button.disabled = true
 	info.text = "Rod is pressing the switch..."
 	await $RodServo.extend()
@@ -25,14 +25,26 @@ func _on_step_2_pressed() -> void:
 	steps_done = 2
 	reset_button.disabled = false
 
+func _on_step_3_pressed() -> void:
+	$UI/Buttons/Step3.disabled = true
+	reset_button.disabled = true
+	info.text = "Turning the knob to AC volts(V~)..."
+	await $Multimeter.turn_knob_one_step()
+	info.text = "Measuring AC voltage!"
+	steps_done = 3
+	reset_button.disabled = false
+
 func _on_reset_pressed() -> void:
 	for button in $UI/Buttons.get_children():
 		button.disabled = true
+	if steps_done >= 3:
+		info.text = "Turning the knob back to OFF..."
+		await $Multimeter.turn_knob_back()
 	if steps_done >= 2:
-		info.text = "Rod is switching and socket id OFF"
-		await $RodServo.extend()
+		info.text = "Top Rod is switching the socket OFF"
+		await $OffRodServo.extend()
 		$Socket.turn_off()
-		await $RodServo.retract() 
+		await $OffRodServo.retract() 
 	if steps_done >= 1:
 		info.text = "Pulling the leads out.."
 		await $LeadServo.retract()

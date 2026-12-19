@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="MeasureACVoltage"
-run/main_scene="uid://bqnhjd8cxbf5x"
+run/main_scene="uid://c52ot6tbls6wx"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 
