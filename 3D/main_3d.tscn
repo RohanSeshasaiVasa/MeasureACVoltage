@@ -145,15 +145,15 @@ script = ExtResource("10_vbr7q")
 [node name="Body" parent="Multimeter" unique_id=55129052 instance=ExtResource("10_vo2cw")]
 
 [node name="Knob" parent="Multimeter" unique_id=803828691 instance=ExtResource("11_vbr7q")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5, 1.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11.11, 1.75)
 
 [node name="KnobServo" parent="Multimeter" unique_id=1241920203 instance=ExtResource("12_klg7u")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5, 1.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11.11, 1.75)
 
 [node name="Display" type="Label3D" parent="Multimeter" unique_id=2141377840]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 16.05, 1.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 19.74, 2.03)
 pixel_size = 0.04
-modulate = Color(0, 1, 0, 1)
+modulate = Color(0, 0, 0, 1)
 font_size = 44
 outline_size = 0
 
