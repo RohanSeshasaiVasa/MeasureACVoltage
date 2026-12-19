@@ -7,7 +7,6 @@
 [ext_resource type="PackedScene" uid="uid://cvep4454ghfcy" path="res://3D/models/leads_base.glb" id="4_ji3by"]
 [ext_resource type="FontFile" uid="uid://bw87j1rejdu7c" path="res://assets/PixelifySans-Medium.ttf" id="6_87epc"]
 [ext_resource type="PackedScene" uid="uid://cqvtrwj3ubxiv" path="res://3D/models/leads_guide.glb" id="6_jx205"]
-[ext_resource type="PackedScene" uid="uid://dmk57vwucnxcn" path="res://3D/models/rod.glb" id="7_w0ave"]
 [ext_resource type="PackedScene" uid="uid://ml7724df2qpn" path="res://3D/multimeter_3d.tscn" id="9_ea872"]
 [ext_resource type="Script" uid="uid://d14cpbmf7coqa" path="res://3D/scripts/multimeter_3d.gd" id="10_vbr7q"]
 [ext_resource type="PackedScene" uid="uid://bkybyg8tpb416" path="res://3D/models/multimeter.glb" id="10_vo2cw"]
@@ -17,6 +16,8 @@
 [ext_resource type="Script" uid="uid://cbybrum4vqw2y" path="res://3D/scripts/switch_servo_3d.gd" id="14_xnp1u"]
 [ext_resource type="PackedScene" uid="uid://bnl1psl823xq4" path="res://3D/models/switch_servo_base.glb" id="15_tq1i4"]
 [ext_resource type="PackedScene" uid="uid://f77giheeo05d" path="res://3D/models/switch_gear.glb" id="16_h8msn"]
+[ext_resource type="PackedScene" uid="uid://dqbp2pif2mex8" path="res://3D/models/bottom_pusher.glb" id="18_h8msn"]
+[ext_resource type="PackedScene" uid="uid://cy38fry22ran1" path="res://3D/models/top_pusher.glb" id="18_tq1i4"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_r5ccr"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -175,13 +176,13 @@ script = ExtResource("14_xnp1u")
 [node name="Body" parent="SwitchServo" unique_id=686898631 instance=ExtResource("15_tq1i4")]
 
 [node name="Gear" parent="SwitchServo" unique_id=1968445134 instance=ExtResource("16_h8msn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.375)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -12, 4.75)
 
-[node name="TopRod" parent="SwitchServo" unique_id=2093596204 instance=ExtResource("7_w0ave")]
-transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 0, 1.2, 0)
+[node name="TopRod" parent="SwitchServo" unique_id=27763055 instance=ExtResource("18_tq1i4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 1.2, 0)
 
-[node name="BottomRod" parent="SwitchServo" unique_id=1839267440 instance=ExtResource("7_w0ave")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2, 0)
+[node name="BottomRod" parent="SwitchServo" unique_id=1279233916 instance=ExtResource("18_h8msn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, -1.2, 0)
 
 [connection signal="pressed" from="UI/Buttons/Step1" to="." method="_on_step_1_pressed"]
 [connection signal="pressed" from="UI/Buttons/Step2" to="." method="_on_step_2_pressed"]
