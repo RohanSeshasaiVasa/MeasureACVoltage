@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://dqqndih2xi6aw" path="res://3D/scripts/socket_3d.gd" id="1_a5rsk"]
 [ext_resource type="PackedScene" uid="uid://brab1p5xj2tf4" path="res://3D/models/socket_plate.glb" id="1_gqi6l"]
 [ext_resource type="PackedScene" uid="uid://df3umymr8gcce" path="res://3D/models/rocker.glb" id="2_a5rsk"]
-[ext_resource type="PackedScene" uid="uid://c32u8yy8vrr7a" path="res://3D/models/led.glb" id="3_xxe8x"]
 
 [node name="Socket" type="Node3D" unique_id=1978887145]
 script = ExtResource("1_a5rsk")
@@ -11,8 +10,4 @@ script = ExtResource("1_a5rsk")
 [node name="Plate" parent="." unique_id=1193076779 instance=ExtResource("1_gqi6l")]
 
 [node name="Rocker" parent="." unique_id=1090131874 instance=ExtResource("2_a5rsk")]
-transform = Transform3D(1, 0, 0, 0, 0.98480767, 0.17364816, 0, -0.17364816, 0.98480767, 5, -0.45, 1.5)
-
-[node name="Led" parent="." unique_id=1326360857 instance=ExtResource("3_xxe8x")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 2.3, 1.2)
-visible = false
+transform = Transform3D(1, 0, 0, 0, 0.9961946, 0.08715573, 0, -0.08715573, 0.9961946, 2.22, 0.12, 1.22)

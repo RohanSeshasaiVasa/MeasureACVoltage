@@ -52,7 +52,6 @@ environment = SubResource("Environment_8p5ue")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1800648380]
 transform = Transform3D(0.8660254, 0.35355338, -0.35355338, 0, 0.70710677, 0.70710677, 0.5, -0.6123724, 0.6123724, 0, 0, 0)
-shadow_enabled = true
 
 [node name="Wall" type="MeshInstance3D" parent="." unique_id=1513815929]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 90, -1)
@@ -140,7 +139,7 @@ text = "Press step 1 to start."
 autowrap_mode = 2
 
 [node name="Multimeter" parent="." unique_id=1752891941 instance=ExtResource("9_ea872")]
-transform = Transform3D(0.81915206, 0, -0.57357645, 0, 1, 0, 0.57357645, 0, 0.81915206, 6, 0, 18)
+transform = Transform3D(0.9848077, 0, 0.17364818, 0, 1, 0, -0.17364818, 0, 0.9848077, -42, 0, 6)
 script = ExtResource("10_vbr7q")
 
 [node name="Body" parent="Multimeter" unique_id=55129052 instance=ExtResource("10_vo2cw")]
@@ -162,15 +161,15 @@ outline_size = 0
 wait_time = 0.4
 
 [node name="CameraRig" type="Node3D" parent="." unique_id=152586789]
-transform = Transform3D(0.74197584, 0.2886261, -0.6051172, 0, 0.90258527, 0.43051112, 0.6704266, -0.31942886, 0.66969645, 0, 17, 8)
+transform = Transform3D(0.9396926, 0.14724347, -0.30870232, 0, 0.90258527, 0.43051112, 0.34202012, -0.4045481, 0.8481527, -16, 18, 8)
 script = ExtResource("14_klg7u")
 
 [node name="Camera3D" type="Camera3D" parent="CameraRig" unique_id=2051334157]
-transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 62.7)
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 66)
 fov = 40.0
 
 [node name="SwitchServo" type="Node3D" parent="." unique_id=1946964661]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 29.55, 3.37)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.78, 30.12, 2.78)
 script = ExtResource("14_xnp1u")
 
 [node name="Body" parent="SwitchServo" unique_id=686898631 instance=ExtResource("15_tq1i4")]
