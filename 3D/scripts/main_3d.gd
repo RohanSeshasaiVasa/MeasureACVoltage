@@ -17,9 +17,9 @@ func _on_step_2_pressed() -> void:
 	$UI/Buttons/Step2.disabled = true
 	reset_button.disabled = true
 	info.text = "Rod is pressing the switch..."
-	await $RodServo.extend()
+	await $SwitchServo.push_bottom()
 	$Socket.turn_on()
-	await $RodServo.retract()
+	await $SwitchServo.go_middle()
 	info.text = "Socket is ON. Press step 3."
 	$UI/Buttons/Step3.disabled = false
 	steps_done = 2
@@ -42,9 +42,9 @@ func _on_reset_pressed() -> void:
 		await $Multimeter.turn_knob_back()
 	if steps_done >= 2:
 		info.text = "Top Rod is switching the socket OFF"
-		await $OffRodServo.extend()
+		await $SwitchServo.push_top()
 		$Socket.turn_off()
-		await $OffRodServo.retract() 
+		await $SwitchServo.go_middle() 
 	if steps_done >= 1:
 		info.text = "Pulling the leads out.."
 		await $LeadServo.retract()
