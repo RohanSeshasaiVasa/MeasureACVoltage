@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://s6cjqmiylavb"]
+
+[ext_resource type="Script" uid="uid://bnntjuv2djuo2" path="res://3D/scripts/mode_selector.gd" id="1_5ww4o"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_s6fe5"]
+
+[node name="ModeSelector" type="VBoxContainer" unique_id=443884790]
+offset_left = 870.0
+offset_top = 60.0
+offset_right = 910.0
+offset_bottom = 100.0
+script = ExtResource("1_5ww4o")
+
+[node name="Mode1" type="CheckBox" parent="." unique_id=222215186]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+button_group = SubResource("ButtonGroup_s6fe5")
+text = "Mode 1 - Rack & Pinion"
+
+[node name="Mode2" type="CheckBox" parent="." unique_id=1468428096]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+button_group = SubResource("ButtonGroup_s6fe5")
+text = "Mode 2 - Crank & PushRod"
+
+[connection signal="toggled" from="Mode1" to="." method="_on_mode_1_toggled"]
+[connection signal="toggled" from="Mode2" to="." method="_on_mode_2_toggled"]
